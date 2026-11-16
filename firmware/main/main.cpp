@@ -76,6 +76,10 @@ static void controlTask(void*) {
 extern "C" void app_main() {
     i2c_master_bus_handle_t bus = createI2cBus();
 
+
+    ESP_ERROR_CHECK(camera.begin());
+    ESP_LOGI(TAG, "Camera read");
+
     ESP_ERROR_CHECK(Motor::initTimer(config::kMotorPwmHz));
     ESP_ERROR_CHECK(chassis.begin());
     chassis.stop();

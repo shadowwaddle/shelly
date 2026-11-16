@@ -4,6 +4,9 @@
 #include "esp_camera_af.h"
 #include "esp_err.h"
 #include "esp_log.h"
+#include "hal/i2c_types.h"
+#include "hal/ledc_types.h"
+#include "sensor.h"
 
 
 static const char* TAG = "Camera";
@@ -14,8 +17,9 @@ esp_err_t Camera::begin() {
     cfg.pin_pwdn = -1;
     cfg.pin_reset = -1;
     cfg.pin_xclk = config::kCamXclk;
-    cfg.pin_sccb_sda = config::kCamSda;
-    cfg.pin_sccb_scl = config::kCamScl;
+    cfg.sccb_i2c_port = I2C_NUM_0;
+    cfg.pin_sccb_sda = -1;
+    cfg.pin_sccb_scl = -1;
     cfg.pin_d0 = config::kCamD0;
     cfg.pin_d1 = config::kCamD1;
     cfg.pin_d2 = config::kCamD2;
@@ -28,6 +32,14 @@ esp_err_t Camera::begin() {
     cfg.pin_href = config::kCamHref;
     cfg.pin_pclk = config::kCamPclk;
     cfg.xclk_freq_hz = 20000000; // Clock speed
+    cfg.pixel_format = PIXFORMAT_JPEG;
+    cfg.frame_size = FRAMESIZE_QVGA;
+    cfg.jpeg_quality = 12;
+    cfg.fb_count = 2;
+    cfg.grab_mode = CAMERA_GRAB_LATEST;
+    cfg.fb_location = CAMERA_FB_IN_DRAM;
+    cfg.ledc_timer = LEDC_TIMER_1;
+    cfg.ledc_channel = LEDC_CHANNEL_2;
 
     esp_err_t err = esp_camera_init(&cfg);
     if (err != ESP_OK) {
