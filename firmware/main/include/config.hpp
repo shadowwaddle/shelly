@@ -33,7 +33,7 @@ constexpr gpio_num_t kBatterySense = GPIO_NUM_1;      // ADC1: works with Wi-Fi 
 // ---- Camera (OV2640, DVP) ----
 constexpr gpio_num_t kCamXclk  = GPIO_NUM_NC;
 constexpr gpio_num_t kCamPclk  = GPIO_NUM_11;
-constexpr gpio_num_t kCamVsync = GPIO_NUM_38;
+constexpr gpio_num_t kCamVsync = GPIO_NUM_35;
 constexpr gpio_num_t kCamHref  = GPIO_NUM_48;
 constexpr gpio_num_t kCamD0    = GPIO_NUM_8;
 constexpr gpio_num_t kCamD1    = GPIO_NUM_9;
