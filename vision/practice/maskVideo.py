@@ -12,14 +12,14 @@ while True:
     if not ret:
         break
 
-    frame = cv2.resize(f, (320, 240))
-    frame = frame[100:, :]
+    frame = cv2.resize(f, (80, 60))
+    frame = frame[20:, :]
 
     cv2.GaussianBlur(frame, (5, 5), 0)
     hsv = cv2.cvtColor(frame, cv2.COLOR_HSV2BGR)
 
     # channels [0,1] = H and S;  bins [30, 32];  ranges: H is 0-180 in OpenCV, S is 0-256
-    hist = cv2.calcHist([hsv], [0, 1], None, [30, 32], [0, 180, 0, 256])
+    hist = cv2.calcHist([hsv], [0, 1], None, [32, 32], [0, 180, 0, 256])
     cv2.normalize(hist, hist, 0, 255, cv2.NORM_MINMAX)  # scale so scores are 0-255
 
     score = cv2.calcBackProject([hsv], [0, 1], hist, [0, 180, 0, 256], 1)
