@@ -296,17 +296,22 @@ extern "C" void app_main() {
         s->set_awb_gain(s, 1);
         s->set_lenc(s, 1);         // lens correction: evens out brightness across the image
         s->set_raw_gma(s, 1);      // gamma correction: less milky/flat
+        s->set_bpc(s, 1);          // black pixel correction: hides stuck-dark pixels
+        s->set_wpc(s, 1);          // white pixel correction: hides stuck-bright pixels
+        s->set_dcw(s, 1);          // capture bigger, shrink to QVGA: sharper, less noise
 
-        // Exposure: keep highlights from blowing out. Blown-out pink turns white
-        // and loses its colour, which is what the HSV mask needs.
-        s->set_exposure_ctrl(s, 1);                  // auto exposure on
-        s->set_aec2(s, 0);                           // off: it was over-brightening
-        s->set_ae_level(s, -1);                      // aim a bit darker (-2..2)
-        s->set_gain_ctrl(s, 1);                      // auto gain on
-        s->set_gainceiling(s, GAINCEILING_8X);       // less gain = less grey haze and noise
+        // Exposure: MANUAL and short, so the image doesn't smear while the car moves.
+        // (Auto exposure picks long exposures indoors = motion blur.)
+        // Too dark? Raise kAecValue, or better, add light. Too blurry when moving? Lower it.
+        constexpr int kAecValue = 250;               // 0..1200: lower = shorter = sharper, darker
+        s->set_exposure_ctrl(s, 0);                  // manual exposure
+        s->set_aec_value(s, kAecValue);
+        s->set_aec2(s, 0);
+        s->set_gain_ctrl(s, 1);                      // auto gain: brightens the short exposure back up
+        s->set_gainceiling(s, GAINCEILING_16X);      // room for that gain (more = brighter but noisier)
         s->set_brightness(s, 0);                     // (-2..2)
 
-        s->set_wb_mode(s, 1);
+        s->set_wb_mode(s, 0);                        // 0 = auto white balance
     }
 
     ESP_ERROR_CHECK(imu.begin(bus));
