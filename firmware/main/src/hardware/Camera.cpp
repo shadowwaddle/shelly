@@ -34,7 +34,11 @@ esp_err_t Camera::begin() {
     cfg.xclk_freq_hz = 20000000; // Clock speed
     cfg.pixel_format = PIXFORMAT_JPEG;
     cfg.frame_size = FRAMESIZE_QVGA;
-    cfg.jpeg_quality = 6;   // lower = more detail, bigger frames (go back to 8 if you see FB-OVF)
+    cfg.jpeg_quality = 8;   // lower = more detail, bigger frames. 6 made frames up to ~15 KB = FB-OVF freezes
+    // Without PSRAM the driver's default JPEG buffer is w*h/5 = 15,360 bytes at QVGA, and busy
+    // scenes overflowed it (frame dropped = video freeze). 24 KB each (x2 buffers = 48 KB of DRAM)
+    // gives plenty of headroom.
+    cfg.jpeg_buffer_size = 24 * 1024;
     cfg.fb_count = 2;
     cfg.grab_mode = CAMERA_GRAB_LATEST;
     cfg.fb_location = CAMERA_FB_IN_DRAM;

@@ -130,7 +130,7 @@ static void cameraTask(void*) {
     while (true) {
         camera_fb_t* fb = cam.grab();
         if (!fb) {
-            vTaskDelay(pdMS_TO_TICKS(100));
+            vTaskDelay(pdMS_TO_TICKS(10));   // short: a long wait here is a visible video freeze
             continue;
         }
         // Read the heading right after the grab, so it matches this frame.
