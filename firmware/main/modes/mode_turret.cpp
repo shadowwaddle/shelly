@@ -303,13 +303,13 @@ extern "C" void app_main() {
         // Exposure: MANUAL and short, so the image doesn't smear while the car moves.
         // (Auto exposure picks long exposures indoors = motion blur.)
         // Too dark? Raise kAecValue, or better, add light. Too blurry when moving? Lower it.
-        constexpr int kAecValue = 250;               // 0..1200: lower = shorter = sharper, darker
-        s->set_exposure_ctrl(s, 0);                  // manual exposure
-        s->set_aec_value(s, kAecValue);
+        // Exposure: AUTO (what the training recordings used)
+        s->set_exposure_ctrl(s, 1);                  // 1 = auto exposure
+        s->set_ae_level(s, 0);                       // auto's target brightness (-2..2)
         s->set_aec2(s, 0);
-        s->set_gain_ctrl(s, 1);                      // auto gain: brightens the short exposure back up
-        s->set_gainceiling(s, GAINCEILING_16X);      // room for that gain (more = brighter but noisier)
-        s->set_brightness(s, 0);                     // (-2..2)
+        s->set_gain_ctrl(s, 1);                      // auto gain
+        s->set_gainceiling(s, GAINCEILING_4X);       // 8X = the setting used for the good recordings
+        s->set_brightness(s, 0);                   // (-2..2)
 
         s->set_wb_mode(s, 0);                        // 0 = auto white balance
     }

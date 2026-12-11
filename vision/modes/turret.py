@@ -150,7 +150,7 @@ def read_packets(sock, wait):
         try:
             packet, _ = sock.recvfrom(2048)
         except (socket.timeout, BlockingIOError):
-            return
+            return  
         yield packet
         sock.settimeout(0)   # 0 = don't wait: raises BlockingIOError when empty
 
