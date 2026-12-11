@@ -16,3 +16,6 @@ firmware/main/include/secrets.hpp
 # Camera recordings (big, regenerated)
 vision/recordings/
 
+# Model weights (big binaries; keep a copy outside git)
+*.pt
+vision/freespace_out/
